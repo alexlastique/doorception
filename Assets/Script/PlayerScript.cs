@@ -1,0 +1,71 @@
+using UnityEngine;
+using System.Collections;
+using System.Collections.Generic;
+
+public class PlayerScript : MonoBehaviour
+{
+    [Header("Movement")]
+    public float walkSpeed = 5f;
+    public float sprintMultiplier = 1.8f;
+
+    [Header("Mouse Look")]
+    public Transform playerCamera;
+    public float mouseSensitivity = 2f;
+
+    Rigidbody rb;
+    float cameraPitch = 0f;
+
+    void Start()
+    {
+        rb = GetComponent<Rigidbody>();
+        if (rb == null) rb = gameObject.AddComponent<Rigidbody>();
+        rb.constraints = RigidbodyConstraints.FreezeRotation;
+        if (playerCamera == null && Camera.main != null) playerCamera = Camera.main.transform;
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+    }
+
+    void Update()
+    {
+        HandleLook();
+    }
+
+    void FixedUpdate()
+    {
+        HandleMovement();
+    }
+
+    void HandleLook()
+    {
+        float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity;
+        float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity;
+
+        cameraPitch -= mouseY;
+        cameraPitch = Mathf.Clamp(cameraPitch, -89f, 89f);
+
+        if (playerCamera != null)
+            playerCamera.localEulerAngles = Vector3.right * cameraPitch;
+
+        transform.Rotate(Vector3.up * mouseX);
+    }
+
+    void HandleMovement()
+    {
+
+        // use GetAxisRaw for immediate stop when keys released
+        Vector3 input = new Vector3(Input.GetAxisRaw("Horizontal"), 0f, Input.GetAxisRaw("Vertical"));
+        Vector3 moveDir = (transform.forward * input.z + transform.right * input.x).normalized;
+
+        float speed = walkSpeed * (Input.GetKey(KeyCode.LeftShift) ? sprintMultiplier : 1f);
+        Vector3 targetVel = moveDir * speed;
+
+        // if there's no input, stop horizontal motion immediately
+        Vector3 newVel;
+        if (input.sqrMagnitude < 0.0001f)
+            newVel = new Vector3(0f, rb.linearVelocity.y, 0f);
+        else
+            newVel = new Vector3(targetVel.x, rb.linearVelocity.y, targetVel.z);
+
+        rb.linearVelocity = newVel;
+    }
+}
