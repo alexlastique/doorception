@@ -4,6 +4,9 @@ using System.Collections.Generic;
 
 public class PlayerScript : MonoBehaviour
 {
+    public List<string> Item = new List<string>();
+
+
     [Header("Movement")]
     public float walkSpeed = 5f;
     public float sprintMultiplier = 1.8f;
@@ -14,6 +17,17 @@ public class PlayerScript : MonoBehaviour
 
     Rigidbody rb;
     float cameraPitch = 0f;
+
+    public void AddItem(string itemTag)
+    {
+        Item.Add(itemTag);
+        Debug.Log("Clé '" + itemTag + "' collectée ! Inventaire actuel : " + Item.Count + " objets.");
+    }
+
+    public void RemoveItem(string itemTag)
+    {
+        Item.Remove(itemTag);
+    }
 
     void Start()
     {
