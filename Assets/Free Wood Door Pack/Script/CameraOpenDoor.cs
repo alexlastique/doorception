@@ -16,10 +16,27 @@ public class CameraOpenDoor : MonoBehaviour {
 	void Update () {
 		RaycastHit hit;
 		if (Physics.Raycast (transform.position, transform.forward, out hit, DistanceOpen)) {
-				if (hit.transform.GetComponent<DoorScript.Door> ()) {
+			if (hit.transform.GetComponent<DoorScript.Door> ()) {
 				text.SetActive (true);
-				if (Input.GetKeyDown(KeyCode.E))
-					hit.transform.GetComponent<DoorScript.Door> ().OpenDoor();
+				var door = hit.transform.GetComponent<DoorScript.Door>();
+				if (Input.GetKeyDown(KeyCode.E)) {
+					if (door.locked) {
+						GameObject playerObj = GameObject.FindWithTag("Player");
+						if (playerObj != null) {
+							var pscript = playerObj.GetComponent<PlayerScript>();
+							if (pscript != null && !string.IsNullOrEmpty(door.requiredKeyTag) && pscript.HasItem(door.requiredKeyTag)) {
+								door.Unlock(door.requiredKeyTag);
+								pscript.RemoveItem(door.requiredKeyTag);
+							} else {
+								door.OpenDoor();
+							}
+						} else {
+							door.OpenDoor();
+						}
+					} else {
+						door.OpenDoor();
+					}
+				}
 			}else{
 				text.SetActive (false);
 			}

@@ -29,6 +29,11 @@ public class PlayerScript : MonoBehaviour
         Item.Remove(itemTag);
     }
 
+    public bool HasItem(string itemTag)
+    {
+        return Item.Contains(itemTag);
+    }
+
     void Start()
     {
         rb = GetComponent<Rigidbody>();
