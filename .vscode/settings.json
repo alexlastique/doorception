@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "Doorception.slnx"
+    "dotnet.defaultSolution": "doorception.slnx"
 }
