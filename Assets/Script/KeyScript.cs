@@ -5,7 +5,8 @@ using System.Text;
 
 
 public class KeyScript : MonoBehaviour
-{
+{    
+	public GameObject text;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -16,6 +17,12 @@ public class KeyScript : MonoBehaviour
     void Update()
     {
         
+    }
+
+    void OnTriggerEnter(Collider Other)
+    {
+        Debug.Log(text);
+        text.SetActive(true);
     }
 
     void OnTriggerStay(Collider Other)
@@ -36,6 +43,10 @@ public class KeyScript : MonoBehaviour
                 Debug.Log("L'objet " + Other.gameObject.name + " n'est pas le joueur ou n'a pas le PlayerScript.");
             }
         }
-        
+    }
+
+    void OnTriggerExit(Collider Other)
+    {
+        text.SetActive(false);
     }
 }
