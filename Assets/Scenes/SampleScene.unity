@@ -13678,7 +13678,7 @@ PrefabInstance:
     - target: {fileID: 5420674295666386352, guid: c00d16657020e1747b3906f2a06017f7, type: 3}
       propertyPath: doorToOpen
       value: 
-      objectReference: {fileID: 118238524}
+      objectReference: {fileID: 1818687425}
     - target: {fileID: 6452566807055165015, guid: c00d16657020e1747b3906f2a06017f7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 2.373
@@ -23528,6 +23528,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 38b5d739ceb5c2348825a8b615719754, type: 3}
+--- !u!1 &1818687425 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1783271946408016, guid: 02be4024a2d9b4c4c99a0de0d7a5acd6, type: 3}
+  m_PrefabInstance: {fileID: 246524810}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1835854512
 GameObject:
   m_ObjectHideFlags: 0
