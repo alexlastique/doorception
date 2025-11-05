@@ -375,7 +375,7 @@ MonoBehaviour:
   closeDoor: {fileID: 8300000, guid: bc37ad25465405a428a26ff0facd9a7b, type: 3}
   locked: 1
   requiredKeyTag: Key1
-  lockedSound: {fileID: 0}
+  lockedSound: {fileID: 8300000, guid: a85531fe33fcfa141a5cb96e4e3de34e, type: 3}
 --- !u!1 &1908674092843544
 GameObject:
   m_ObjectHideFlags: 0
