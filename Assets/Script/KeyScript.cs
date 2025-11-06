@@ -6,7 +6,9 @@ using System.Text;
 
 public class KeyScript : MonoBehaviour
 {    
-	public GameObject text;
+    public GameObject text;
+    public float rotationSpeed = 45f; // degrees per second
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -16,7 +18,7 @@ public class KeyScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        transform.Rotate(0f, rotationSpeed * Time.deltaTime, 0f, Space.Self);
     }
 
     void OnTriggerStay(Collider Other)
