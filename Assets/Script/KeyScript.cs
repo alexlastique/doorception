@@ -8,11 +8,14 @@ public class KeyScript : MonoBehaviour
 {    
     public GameObject text;
     public float rotationSpeed = 45f; // degrees per second
+    // song play when player take key
+    public AudioSource audioSource;
+    public AudioClip keyPickupSound;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        audioSource = GetComponent<AudioSource> ();
     }
 
     // Update is called once per frame
@@ -26,6 +29,16 @@ public class KeyScript : MonoBehaviour
         text.SetActive(true);
         if(Input.GetKey(KeyCode.E))
         {
+            // play the clip at the key position so it still plays after we Destroy the key object
+            if (keyPickupSound != null)
+            {
+                AudioSource.PlayClipAtPoint(keyPickupSound, transform.position);
+            }
+            else
+            {
+                Debug.LogWarning("keyPickupSound not assigned on " + gameObject.name);
+            }
+
             String tag = gameObject.tag;
             PlayerScript playerScript = Other.GetComponent<PlayerScript>();
 

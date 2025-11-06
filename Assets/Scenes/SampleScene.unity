@@ -14798,6 +14798,10 @@ PrefabInstance:
       propertyPath: text
       value: 
       objectReference: {fileID: 889609261}
+    - target: {fileID: 6456233116836652239, guid: f55dcb78ca4424446a3d2493870e67b9, type: 3}
+      propertyPath: audioSource
+      value: 
+      objectReference: {fileID: 1522790182}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -21802,6 +21806,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 29da025a34eaa5d4eabe6fac544b245d, type: 3}
+--- !u!82 &1522790182 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 7896661348429536040, guid: f55dcb78ca4424446a3d2493870e67b9, type: 3}
+  m_PrefabInstance: {fileID: 1049971236}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1558285789
 PrefabInstance:
   m_ObjectHideFlags: 0
