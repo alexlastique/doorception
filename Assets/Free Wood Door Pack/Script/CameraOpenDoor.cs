@@ -7,9 +7,11 @@ namespace CameraDoorScript
 public class CameraOpenDoor : MonoBehaviour {
 	public float DistanceOpen=3;
 	public GameObject text;
+    private bool cameraActivatedText = false;
+	
 	// Use this for initialization
 	void Start () {
-		
+		text.SetActive (false);
 	}
 	
 	// Update is called once per frame
@@ -18,6 +20,8 @@ public class CameraOpenDoor : MonoBehaviour {
 		if (Physics.Raycast (transform.position, transform.forward, out hit, DistanceOpen)) {
 			if (hit.transform.GetComponent<DoorScript.Door> ()) {
 				text.SetActive (true);
+				cameraActivatedText = true;
+
 				var door = hit.transform.GetComponent<DoorScript.Door>();
 				if (Input.GetKeyDown(KeyCode.E)) {
 					if (door.locked) {
@@ -38,10 +42,16 @@ public class CameraOpenDoor : MonoBehaviour {
 					}
 				}
 			}else{
-				text.SetActive (false);
+				if (cameraActivatedText) {
+					text.SetActive (false);
+					cameraActivatedText = false;
+				}
 			}
 		}else{
-			text.SetActive (false);
+			if (cameraActivatedText) {
+				text.SetActive (false);
+				cameraActivatedText = false;
+			}
 		}
 	}
 }

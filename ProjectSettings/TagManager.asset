@@ -10,6 +10,7 @@ TagManager:
   - Key4
   - Key5
   - Key6
+  - LockedText
   layers:
   - Default
   - TransparentFX

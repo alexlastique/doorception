@@ -19,14 +19,9 @@ public class KeyScript : MonoBehaviour
         
     }
 
-    void OnTriggerEnter(Collider Other)
-    {
-        Debug.Log(text);
-        text.SetActive(true);
-    }
-
     void OnTriggerStay(Collider Other)
     {
+        text.SetActive(true);
         if(Input.GetKey(KeyCode.E))
         {
             String tag = gameObject.tag;
@@ -35,7 +30,7 @@ public class KeyScript : MonoBehaviour
             if (playerScript != null)
             {
                 playerScript.AddItem(tag);
-                
+                text.SetActive(false);
                 Destroy(gameObject);
             }
             else

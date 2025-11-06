@@ -1,59 +1,85 @@
-﻿using System.Collections;
+﻿using UnityEngine;
+using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
 namespace DoorScript
 {
     [RequireComponent(typeof(AudioSource))]
 
 
-public class Door : MonoBehaviour {
-    public bool open;
-    public float smooth = 1.0f;
-    float DoorOpenAngle = -90.0f;
-    float DoorCloseAngle = 0.0f;
-    public AudioSource asource;
-    public AudioClip openDoor,closeDoor;
-    public bool locked = false;
-    public string requiredKeyTag = "";
-    public AudioClip lockedSound;
-    // Use this for initialization
-    void Start () {
-        asource = GetComponent<AudioSource> ();
-    }
-    
-    // Update is called once per frame
-    void Update () {
-        if (open)
-        {
-            var target = Quaternion.Euler (0, DoorOpenAngle, 0);
-            transform.localRotation = Quaternion.Slerp(transform.localRotation, target, Time.deltaTime * 5 * smooth);
-    
-        }
-        else
-        {
-            var target1= Quaternion.Euler (0, DoorCloseAngle, 0);
-            transform.localRotation = Quaternion.Slerp(transform.localRotation, target1, Time.deltaTime * 5 * smooth);
-    
-        }  
-    }
+    public class Door : MonoBehaviour {
+        public bool open;
+        public float smooth = 1.0f;
+        float DoorOpenAngle = -90.0f;
+        float DoorCloseAngle = 0.0f;
+        public AudioSource asource;
+        public AudioClip openDoor,closeDoor;
+        public bool locked = false;
+        public string requiredKeyTag = "";
+        public AudioClip lockedSound;
+        
+        public GameObject lockedText;
+        public float displayTime = 2f; // seconds
 
-    public void OpenDoor(){
-        if (locked) {
-            if (asource != null && lockedSound != null)
-                asource.PlayOneShot(lockedSound);
-            Debug.Log("Door is locked. Required key: " + requiredKeyTag);
-            return;
+        private Coroutine currentRoutine;
+
+        // Use this for initialization
+        void Start () {
+            asource = GetComponent<AudioSource> ();
         }
-        open =!open;
-        asource.clip = open?openDoor:closeDoor;
-        asource.Play ();
+        
+        // Update is called once per frame
+        void Update () {
+            if (open)
+            {
+                var target = Quaternion.Euler (0, DoorOpenAngle, 0);
+                transform.localRotation = Quaternion.Slerp(transform.localRotation, target, Time.deltaTime * 5 * smooth);
+        
+            }
+            else
+            {
+                var target1= Quaternion.Euler (0, DoorCloseAngle, 0);
+                transform.localRotation = Quaternion.Slerp(transform.localRotation, target1, Time.deltaTime * 5 * smooth);
+        
+            }  
+        }
+
+        public void OpenDoor(){
+            if (locked) {
+                if (asource != null && lockedSound != null)
+                    asource.PlayOneShot(lockedSound);
+                ShowLockedMessage();
+                Debug.Log("Door is locked. Required key: " + requiredKeyTag);
+                return;
+            }
+            open =!open;
+            asource.clip = open?openDoor:closeDoor;
+            asource.Play ();
+        }
+        public void Unlock(string keyTag)
+        {
+            if (!locked) return;
+            if (string.IsNullOrEmpty(requiredKeyTag) || requiredKeyTag != keyTag) return;
+            locked = false;
+            Debug.Log("Door unlocked with key: " + keyTag);
+            OpenDoor();
+        }
+        
+        public void ShowLockedMessage()
+        {
+            if (currentRoutine != null)
+            {
+                StopCoroutine(currentRoutine);
+            }
+            currentRoutine = StartCoroutine(ShowMessageRoutine());
+        }
+
+        private IEnumerator ShowMessageRoutine()
+        {
+            lockedText.gameObject.SetActive(true);
+            yield return new WaitForSeconds(displayTime);
+            lockedText.gameObject.SetActive(false);
+            currentRoutine = null;
+        }
+
     }
-    public void Unlock(string keyTag){
-        if (!locked) return;
-        if (string.IsNullOrEmpty(requiredKeyTag) || requiredKeyTag != keyTag) return;
-        locked = false;
-        Debug.Log("Door unlocked with key: " + keyTag);
-        OpenDoor();
-    }
-}
 }
