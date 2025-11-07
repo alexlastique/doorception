@@ -42,6 +42,7 @@ public class PlayerScript : MonoBehaviour
         if (playerCamera == null && Camera.main != null) playerCamera = Camera.main.transform;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+        InputManager.LoadKeyBindings();
     }
 
     void Update()
@@ -71,15 +72,20 @@ public class PlayerScript : MonoBehaviour
 
     void HandleMovement()
     {
+        float horizontal = 0f;
+        float vertical = 0f;
 
-        // use GetAxisRaw for immediate stop when keys released
-        Vector3 input = new Vector3(Input.GetAxisRaw("Horizontal"), 0f, Input.GetAxisRaw("Vertical"));
+        if (Input.GetKey(InputManager.forward)) vertical += 1f;
+        if (Input.GetKey(InputManager.backward)) vertical -= 1f;
+        if (Input.GetKey(InputManager.right)) horizontal += 1f;
+        if (Input.GetKey(InputManager.left)) horizontal -= 1f;
+
+        Vector3 input = new Vector3(horizontal, 0f, vertical);
         Vector3 moveDir = (transform.forward * input.z + transform.right * input.x).normalized;
 
-        float speed = walkSpeed * (Input.GetKey(KeyCode.LeftShift) ? sprintMultiplier : 1f);
+        float speed = walkSpeed * (Input.GetKey(InputManager.sprint) ? sprintMultiplier : 1f);
         Vector3 targetVel = moveDir * speed;
 
-        // if there's no input, stop horizontal motion immediately
         Vector3 newVel;
         if (input.sqrMagnitude < 0.0001f)
             newVel = new Vector3(0f, rb.linearVelocity.y, 0f);

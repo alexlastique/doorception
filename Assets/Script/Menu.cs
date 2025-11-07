@@ -21,9 +21,13 @@ public class Menu : MonoBehaviour
     public void Quit()
     {
         Application.Quit();
-        #if UNITY_EDITOR
-            Debug.Log("Jeu Quitté.");
+#if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
-        #endif
+#endif
+    }
+    
+    public void Settings()
+    {
+        SceneManager.LoadScene("SettingsMenu");
     }
 }
