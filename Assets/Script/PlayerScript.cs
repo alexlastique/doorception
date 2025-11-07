@@ -56,6 +56,7 @@ public class PlayerScript : MonoBehaviour
 
     void HandleLook()
     {
+        if (PauseMenu.isPaused) return;
         float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity;
         float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity;
 
